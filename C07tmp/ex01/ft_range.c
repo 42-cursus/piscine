@@ -16,27 +16,36 @@
 
 int *ft_range(int min, int max)
 {
-	char *tab;
+	int *tab;
 	int i;
 
 	i = 0;
-	tab = malloc(max - min);
-	if (tab = NULL || max <= min)
-		return (tab[0]);
-	while (i < max)
+	if (max <= min)
+		return (0);
+	tab = malloc(sizeof(int) * (max - min));
+	if (tab == NULL)
+		return (0);
+	while (min < max)
 	{
-		tab[i] = i;
+		tab[i] = min;
+		min++;
 		i++;
 	}
-	return (*tab);
+	return (tab);
 }
 
-int main(int argc, char const *argv[])
+int main(void)
 {
-	int min = 25;
-	int max = 4;
+	int min = 5;
+	int max = 5;
 	int *tab = ft_range(min, max);
-	int i = -1;
-	printf("oui %d\n", *tab);
+	int i = 0;
+	while (min < max)
+	{
+		printf("%d", tab[i]);
+		i++;
+	}
+	if (max >= min)
+		printf("blob");
 	return 0;
 }

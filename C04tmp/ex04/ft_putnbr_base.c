@@ -78,7 +78,6 @@ void	ft_putnbr_base(int nbr, char *base)
 
 int main()
 {
-	ft_putnbr_base(-4, "01");
+	ft_putnbr_base(7532089, "furoncle");
 	return (0);
 }
-

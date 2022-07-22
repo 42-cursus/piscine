@@ -1,5 +1,6 @@
-# Finder files
+# Finder & vscode files
 .DS_Store
+.vscode
 
 # Prerequisites
 *.d
