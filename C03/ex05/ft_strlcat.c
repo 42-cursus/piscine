@@ -40,10 +40,10 @@ unsigned	int	ft_strlcat(char *dest, char *src, unsigned int size)
 
 int	main()
 {
-	char source[] 		= "123456789";
-	char dest[50] 		= "abcdefghijklmnoparsfxkhdx";
-	char dest_rl[50] 	= "abcdefghijklmnoparsfxkhdx";
-	int size 			= 50;
+	char source[] 		= "12349";
+	char dest[50] 		= "abcdefghijklmnoparsf";
+	char dest_rl[50] 	= "abcdefghijklmnoparsf";
+	int size 			= 20;
 
 	printf("Mine: %u\n", ft_strlcat(dest, source, size));
 	printf("Mine dest: %s\n", dest);

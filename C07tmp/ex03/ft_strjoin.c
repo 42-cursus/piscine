@@ -12,8 +12,9 @@
 
 #include <stdlib.h>
 #include <stdio.h>
+#include <unistd.h>
 
-int	ft_strlen(int size, char **strs)
+int	ft_size(int size, char **strs)
 {
 	int	i;
 	int	j;
@@ -35,61 +36,74 @@ int	ft_strlen(int size, char **strs)
 	return (strs_size);
 }
 
-//char	cat_str()
-//{
-//	int j;
-
-//	j = 0;
-//}
-
-//char	cat_sep()
-//{
-
-//}
-
-char	*ft_strjoin(int size, char **strs, char *sep)
+int	len(char *str)
 {
-	int	strs_size;
-	int	sep_size;
+	int	i;
+
+	i = 0;
+	while (str[i])
+		i++;
+	return (i);
+}
+
+char	*ft_cat(int size, char **strs, char *sep, char *dst)
+{
 	int i;
 	int j;
 	int k;
-	char *dest;
 
-	strs_size = ft_strlen(size, strs);
-	sep_size = ft_strlen(1, &sep);
-	dest = malloc(strs_size * size + sep_size * (size - 1));
 	i = 0;
 	k = 0;
-	while (i < size)
+	while (i< size)
 	{
 		j = 0;
 		while (strs[i][j])
 		{
-			dest[k++] = strs[i][j++];
-			printf("\nj = %d", j);
+			dst[k++] = strs[i][j++];
+			printf("k = %d  ", k);
 		}
 		j = 0;
-		while (sep[j]/* && i < size*/)
+		while (sep[j] && i < size - 1)
 		{
-			dest[k++] = sep[j++];
-			printf(" j2 = %d", j);
+			dst[k++] = sep[j++];
+			printf("k2 = %d  ", k);
 		}
 		i++;
 	}
-	dest[k] = '\0';
-	return(0); //tmp
+	dst[k] = '\0';
+	return (dst);
 }
+
+char	*ft_strjoin(int size, char **strs, char *sep)
+{
+	char*	dest;
+
+	printf("strs size: %d\nsep size: %d\n\n", ft_size(size, strs), len(sep));
+	dest = malloc(sizeof(char) * (ft_size(size, strs) + len(sep) * (size - 1)));
+	if (size == 0)
+	{
+		dest = "";
+		return (dest);
+	}
+	if (dest == NULL)
+		return (dest);
+	dest = ft_cat(size, strs, sep, dest);
+	return (dest);
+}
+
+
 
 int	main(void)
 {
 	int size = 4;
 	char	*tab[4];
 	tab[0] = "bop";
-	tab[1] = "bim";
-	tab[2] = " ";
+	tab[1] = "bwz";
+	tab[2] = "P";
 	tab[3] = "pog";
-	printf("%s", ft_strjoin(size, tab, "yay"));
-	//printf("size of strs is %d", ft_strlen(size, tab));
+	char *sep = " I ";
+	printf("\nOutput: '%s'\n", ft_strjoin(size, tab, sep));
+	//printf("size of strs is %d\n", ft_size(size, tab));
+	//printf("size of sep is %d\n", len(&sep));
 	return (0);
 }
