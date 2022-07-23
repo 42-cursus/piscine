@@ -1,0 +1,15 @@
+//Dictionnaire (= index)
+//Faire un algo qui va lire les premiers caractères et recuperer un nb.
+//Recuperer le mot (atoi base)
+//Open(nom fichier, lecture/ecriture, droit exec/lecture...) != -1
+//Read(bsn d'un buffer (chain carac temporaire))
+
+/*
+PS : Pas d'etoile a "Char buff" ligne 7 cf photo
+Utilisation du modulo/division pour permettre de aviguer dans les res.
+fct atoi (transforme une chaine de carac en int) 
+- On recup la chaine de carac, on check si nb valid(11-19), si oui on decompose.
+- Parsing des arguments dans un **tab(with malloc). 
+- Faire un tab de char, et ensuite on peut rechercher le carac dans le tab avec les carac decomposes.
+- Remplir tab, ouvrir files. lire le carac jusqu'au ":".
+    --> Check 

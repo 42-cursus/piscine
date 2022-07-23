@@ -26,14 +26,19 @@ int	check_format(char *str)
 	i = 0;
 	while (i < 31)
 	{
-		if (i % 2 == 0 && !('1' <= str[i] && str[i] <= '4'))
-			return (0);
-		else if (i % 2 == 1 && str[i] != ' ')
-			return (0);
+		if !('0' <= str[i] && str[i] <= '9')
+			write error
 		i++;
+		return (0)
 	}
 	return (1);
 }
+
+nb_max = 4294
+if argv[1] > nb_max
+	print
+if check_format(argv[1]) == 0
+
 
 int	check_input(int argc, char *argv[])
 {

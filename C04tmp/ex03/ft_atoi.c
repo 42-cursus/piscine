@@ -12,17 +12,17 @@
 
 #include <stdio.h>
 
-int ft_atoi(char *str)
+int	ft_atoi(char *str)
 {
-	int i;
-	int j;
-	int sign;
-	int result;
+	int	i;
+	int	j;
+	int	sign;
+	int	result;
 
 	i = 0;
 	sign = 1;
 	result = 0;
-	while  ((str[i] == '-') || (str[i] == '+'))
+	while ((str[i] == '-') || (str[i] == '+'))
 	{
 		if (str[i] == '-')
 			sign *= -1;
@@ -66,7 +66,7 @@ int ft_atoi(char *str)
 	return (res * sign);
 }*/
 
-int	main()
+int	main(void)
 {
 	printf("Result: %d", ft_atoi("+-+-++++--18234+ab567"));
 	return (0);

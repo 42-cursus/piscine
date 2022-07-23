@@ -17,7 +17,7 @@ unsigned	int	ft_strlcat(char *dest, char *src, unsigned int size)
 {
 	unsigned int	dest_size;
 	unsigned int	src_size;
-	unsigned int				i;
+	unsigned int	i;
 
 	dest_size = 0;
 	src_size = 0;

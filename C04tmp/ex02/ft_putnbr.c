@@ -28,11 +28,18 @@ void	ft_putnbr(int nb)
 	}
 	else
 		nbr = nb;
-	if (0 <= nbr && nbr < 10)
+	if (0 <= nbr && nbr < 1000)
 		ft_putchar(nbr + 48);
+		if 0<=x<10
+			1 -> /10
+		if 10<=x<=99
+			2 -> /100
+		if 100<=x<1000
+			3 -> /1000
+
 	else
 	{
-		ft_putnbr(nbr / 10);
+		ft_putnbr(nbr / 1);
 		ft_putchar(nbr % 10 + 48);
 	}
 }

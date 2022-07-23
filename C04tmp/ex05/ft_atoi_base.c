@@ -50,13 +50,13 @@ int	check_base(char *base)
 	return (i);
 }
 
-int ft_atoi_base(char *str, char *base)
+int	ft_atoi_base(char *str, char *base)
 {
-	int i;
-	int j;
-	int sign;
-	int base_size;
-	int result;
+	int	i;
+	int	j;
+	int	sign;
+	int	base_size;
+	int	result;
 
 	i = 0;
 	sign = 1;
@@ -65,7 +65,7 @@ int ft_atoi_base(char *str, char *base)
 	printf("Base size: %d\n", base_size);
 	if (base_size > 1)
 	{
-		while  ((str[i] == '-') || (str[i] == '+'))
+		while ((str[i] == '-') || (str[i] == '+'))
 		{
 			if (str[i] == '-')
 				sign *= -1;

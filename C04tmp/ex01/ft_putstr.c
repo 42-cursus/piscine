@@ -24,7 +24,7 @@ void	ft_putstr(char *str)
 	}
 }
 
-int main(int argc, char const *argv[])
+int	main(int argc, char const *argv[])
 {
 	ft_putstr("borgir");
 	return (0);
