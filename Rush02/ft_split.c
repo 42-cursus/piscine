@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: vgonnot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2022/07/19 12:33:22 by vgonnot           #+#    #+#             */
-/*   Updated: 2022/07/23 17:33:35 by vgonnot          ###   ########lyon.fr   */
+/*   Created: 2022/07/24 09:14:26 by vgonnot           #+#    #+#             */
+/*   Updated: 2022/07/24 13:49:11 by vgonnot          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,13 +84,19 @@ void	concatenation(char *str, char *charset, char **all_words, int *tab)
 	i = 0;
 	k = check_word(str, tab, all_words);
 	j = 0;
-	while (i < count(tab, str, charset) && str[k])
+	while (i < count(tab, str, charset) && str[k]) 
 	{
 		while (tab[(int)str[k]] != 1 && str[k])
-		{
 			all_words[i][j++] = str[k++];
-		}
 		k++;
+		if (str[k -1] == ':')
+		{
+			all_words[i++][j] = '\0';
+			j = 0;
+			all_words[i] = malloc(sizeof(char) * ft(str, all_words[0], 1));
+			while (str[k] != '\n')
+				all_words[i][j++] = str[k++];
+		}
 		if (tab[(int)str[k]] != 1)
 		{
 			all_words[i++][j] = '\0';

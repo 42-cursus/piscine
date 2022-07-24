@@ -1,3 +1,8 @@
+# Others
+.DS_Store
+*.dSYM
+*.swp
+
 # Prerequisites
 *.d
 

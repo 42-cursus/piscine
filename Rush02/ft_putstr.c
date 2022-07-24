@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putstr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kcourtoi <kcourtoi@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/07/13 16:48:06 by kcourtoi          #+#    #+#             */
-/*   Updated: 2022/07/22 17:08:21 by kcourtoi         ###   ########lyon.fr   */
+/*   Updated: 2022/07/24 16:09:02 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <unistd.h>
+#include "library.h"
 
 void	ft_putchar(char c)
 {

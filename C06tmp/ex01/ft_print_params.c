@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include <unistd.h>
+#include <stdio.h>
 
 int	ft_strlen(char *str)
 {
@@ -25,7 +26,7 @@ int	ft_strlen(char *str)
 int main(int argc, char *argv[])
 {
 	int i = 1;
-
+	printf("argc = %d", argc);
 	while (--argc != 0)
 	{
 		write(1, argv[i], ft_strlen(argv[i]));

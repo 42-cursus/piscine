@@ -1,25 +1,15 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_common.c                                        :+:      :+:    :+:   */
+/*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: croy <marvin@42.fr>                        +#+  +:+       +#+        */
+/*   By: kcourtoi <kcourtoi@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/07/23 13:52:28 by croy              #+#    #+#             */
-/*   Updated: 2022/07/23 13:52:28 by croy             ###   ########lyon.fr   */
+<<<<<<< HEAD
+/*   Updated: 2022/07/24 15:34:48 by vgonnot          ###   ########lyon.fr   */
+=======
+/*   Updated: 2022/07/24 14:17:55 by kcourtoi         ###   ########lyon.fr   */
+>>>>>>> 7bc0abd7b08a2eaa4883e349a4d2c383b84779ba
 /*                                                                            */
 /* ************************************************************************** */
-
-// pass a str of nbrs only
-int	ft_atoi(char *str)
-{
-	int	i;
-	int	result;
-
-	i = 0;
-	result = 0;
-	while (str[i])
-		result = result * 10 + (str[i++] - 48);
-	printf("Atoi result: %d", result);
-	return (result);
-}

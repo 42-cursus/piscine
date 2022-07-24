@@ -15,7 +15,7 @@ int	is_char_dup(char c, char *dest)
 	while (dest[i])
 	{
 		if (dest[i] == c)
-			return(1);
+			return (1);
 		i++;
 	}
 	return (0);

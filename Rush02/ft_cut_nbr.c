@@ -3,72 +3,55 @@
 /*                                                        :::      ::::::::   */
 /*   ft_cut_nbr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: croy <marvin@42.fr>                        +#+  +:+       +#+        */
+/*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/07/23 15:48:45 by croy              #+#    #+#             */
-/*   Updated: 2022/07/23 15:48:47 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/07/24 16:57:02 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-/*
-	check size = 3
-		if
-
- */
-
-/*
-	puis strstr to get the full name of nb
-	then split it
- */
-
 #include <stdlib.h>
-#include <stdio.h>
+#include "library.h"
 
-int	ft_strlen(int nbrs)
+int	ft_intlen(long unsigned int nbr)
 {
-	int size;
+	int	size;
 
 	size = 0;
-	while (nbrs)
+	if (nbr == 0)
 		size++;
-	printf("Size %d\n", size);
+	while (nbr > 0)
+	{
+		nbr /= 10;
+		size++;
+	}
 	return (size);
 }
 
-int	*ft_split_group(int nbrs, int size)
+int	*ft_putnbr(int nbrs, int *tab, int i)
 {
-	int	i;
-	int	size;
-	int	*tab;
+	unsigned int	nbr;
 
-	i = 0;
-	size = ft_strlen(nbrs);
-	tab = malloc(sizeof(char) * size);
-	if (tab == NULL)
-		return (tab);
-	while (nbrs)
+	nbr = nbrs;
+	if (0 <= nbr && nbr < 1000)
+		tab[i] = nbr;
+	else
 	{
-		if (0 <= nbrs && nbrs < 1000)
-			tab[i] = nbrs;
-		else
-		{
-			tab[i] = nbrs % 1000;
-			ft_split_group(nbrs / 1000);
-		}
-		i++;
-	}
-	i = 0;
-	while (tab)
-	{
-		printf("Tab(%d), [%d]\n", i, tab[i]);
-		i++;
+		tab[i] = nbr % 1000;
+		ft_putnbr(nbr / 1000, tab, i + 1);
 	}
 	return (tab);
 }
 
-int main(int argc, char const *argv[])
+int	*split_nbrs(long unsigned int nbrs)
 {
-	char *str = "357667";
-	ft_atoi(str);
-	return (0);
+	int	size;
+	int	*tab;
+
+	size = ft_intlen(nbrs);
+	tab = malloc(sizeof(int) * size);
+	if (!(tab))
+		return (0);
+	tab = ft_putnbr(nbrs, tab, 0);
+	return (tab);
 }
