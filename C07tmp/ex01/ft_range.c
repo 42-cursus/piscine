@@ -27,9 +27,8 @@ int *ft_range(int min, int max)
 		return (0);
 	while (min < max)
 	{
-		tab[i] = min;
-		min++;
-		i++;
+		tab[i++] = min++;
+		printf("tab [%d] = %d\n", i - 1,  tab[i - 1]);
 	}
 	return (tab);
 }
@@ -37,15 +36,7 @@ int *ft_range(int min, int max)
 int main(void)
 {
 	int min = 5;
-	int max = 5;
+	int max = 9;
 	int *tab = ft_range(min, max);
-	int i = 0;
-	while (min < max)
-	{
-		printf("%d", tab[i]);
-		i++;
-	}
-	if (max >= min)
-		printf("blob");
 	return 0;
 }

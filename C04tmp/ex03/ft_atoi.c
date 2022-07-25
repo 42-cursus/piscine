@@ -12,7 +12,7 @@
 
 #include <stdio.h>
 
-int	ft_atoi(char *str)
+/*int	ft_atoi(char *str)
 {
 	int	i;
 	int	j;
@@ -39,9 +39,9 @@ int	ft_atoi(char *str)
 		i++;
 	}
 	return (result * sign);
-}
+}*/
 
-/*int	ft_atoi(char *str)
+int	ft_atoi(char *str)
 {
 	int	i;
 	int	sign;
@@ -64,10 +64,10 @@ int	ft_atoi(char *str)
 		i++;
 	}
 	return (res * sign);
-}*/
+}
 
 int	main(void)
 {
-	printf("Result: %d", ft_atoi("+-+-++++--18234+ab567"));
+	printf("Result: %d", ft_atoi("   	  +-+-++++--18234+ab567"));
 	return (0);
 }
