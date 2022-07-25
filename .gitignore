@@ -2,6 +2,9 @@
 .DS_Store
 .vscode
 
+# Mains
+main.c
+
 # Prerequisites
 *.d
 
@@ -54,3 +57,4 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
+
