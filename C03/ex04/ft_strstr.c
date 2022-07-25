@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strstr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: croy <marvin@42.fr>                        +#+  +:+       +#+        */
+/*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/07/14 10:38:55 by croy              #+#    #+#             */
-/*   Updated: 2022/07/14 10:38:56 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/07/25 16:24:10 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,5 @@ char	*ft_strstr(char *str, char *to_find)
 		}
 		i++;
 	}
-	return (0);
-}
-
-int	main()
-{
-	char haystack[] = "je mange des frites et des gros tacos yes";
-	char needle[] = "tes";
-
-	printf("Mine: %s\n", ft_strstr(haystack, needle));
-	printf("Real: %s", strstr(haystack, needle));
 	return (0);
 }

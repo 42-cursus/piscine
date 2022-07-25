@@ -1,6 +1,7 @@
 # Finder & vscode files
 .DS_Store
 .vscode
+.gitignore
 
 # Mains
 main.c

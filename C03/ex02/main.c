@@ -1,8 +1,7 @@
 
-
 int	main()
 {
-	char source[] = "123456789";
+	char source[] = "123";
 	char dest[50] = "abcdefghij";
 	char dest_rl[50] = "abcdefghij";
 

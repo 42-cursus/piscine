@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strlcat.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: croy <marvin@42.fr>                        +#+  +:+       +#+        */
+/*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/07/14 10:39:07 by croy              #+#    #+#             */
-/*   Updated: 2022/07/14 10:39:09 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/07/25 16:24:15 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,19 +36,4 @@ unsigned	int	ft_strlcat(char *dest, char *src, unsigned int size)
 	}
 	dest[dest_size + i] = '\0';
 	return (dest_size + src_size);
-}
-
-int	main()
-{
-	char source[] 		= "12349";
-	char dest[50] 		= "abcdefghijklmnoparsf";
-	char dest_rl[50] 	= "abcdefghijklmnoparsf";
-	int size 			= 20;
-
-	printf("Mine: %u\n", ft_strlcat(dest, source, size));
-	printf("Mine dest: %s\n", dest);
-	printf("Real: %lu\n", strlcat(dest_rl, source, size));
-	printf("Real dest: %s", dest_rl);
-
-	return (0);
 }
