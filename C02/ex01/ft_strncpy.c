@@ -10,18 +10,34 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <string.h>
+#include <stdio.h>
+
 char	*ft_strncpy(char *dest, char *src, unsigned int n)
 {
 	unsigned int	i;
 
 	i = 0;
-	while (src[i])
+	while (i < n && src[i])
 	{
-		if (i <= n)
-			dest[i] = src[i];
-		else
-			dest[i] = '\0';
+		dest[i] = src[i];
+		i++;
+	}
+	while (i < n)
+	{
+		dest[i] = '\0';
 		i++;
 	}
 	return (dest);
+}
+
+int main(int argc, char const *argv[])
+{
+	char dest[10] = "zz";
+	char dest_rl[10] = "zz";
+	char *src = "";
+	unsigned int n = 0;
+	printf("Mine: %s\n", ft_strncpy(dest, src, n));
+	printf("Real: %s\n", strncpy(dest_rl, src, n));
+	return (0);
 }
