@@ -12,9 +12,9 @@
 
 #include <stdio.h>
 
-int ft_sqrt(int nb)
+int	ft_sqrt(int nb)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	if (nb <= 0)
@@ -28,9 +28,9 @@ int ft_sqrt(int nb)
 	return (0);
 }
 
-int main(int argc, char const *argv[])
+int main(void)
 {
-	int sqrt = 18;
+	int sqrt = 16;
 	printf("Sqrt of %d is: %d", sqrt, ft_sqrt(sqrt));
 	return (0);
 }

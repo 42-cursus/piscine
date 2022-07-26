@@ -78,6 +78,6 @@ void	ft_putnbr_base(int nbr, char *base)
 
 int	main(void)
 {
-	ft_putnbr_base(7532089, "furoncle");
+	ft_putnbr_base(7532089, "clemntroy");
 	return (0);
 }

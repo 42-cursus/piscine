@@ -65,7 +65,7 @@ int	ft_atoi_base(char *str, char *base)
 	printf("Base size: %d\n", base_size);
 	if (base_size > 1)
 	{
-		while ((str[i] == '-') || (str[i] == '+'))
+		while ((str[i] == '-') || (str[i] == '+') || str[i] == 32)
 		{
 			if (str[i] == '-')
 				sign *= -1;
@@ -90,6 +90,6 @@ int	ft_atoi_base(char *str, char *base)
 
 int	main()
 {
-	printf("Result: %d", ft_atoi_base("10", "01"));
+	printf("Result: %d", ft_atoi_base("-10000000000000000000000000000000", "01"));
 	return (0);
 }

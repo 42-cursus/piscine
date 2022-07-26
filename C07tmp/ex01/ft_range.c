@@ -14,10 +14,10 @@
 
 #include <stdio.h>
 
-int *ft_range(int min, int max)
+int	*ft_range(int min, int max)
 {
-	int *tab;
-	int i;
+	int	*tab;
+	int	i;
 
 	i = 0;
 	if (max <= min)
@@ -36,7 +36,7 @@ int *ft_range(int min, int max)
 int main(void)
 {
 	int min = 5;
-	int max = 9;
+	int max = 7;
 	int *tab = ft_range(min, max);
 	return 0;
 }
