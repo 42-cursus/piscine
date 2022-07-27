@@ -6,12 +6,9 @@
 /*   By: croy <marvin@42.fr>                        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/07/12 13:05:47 by croy              #+#    #+#             */
-/*   Updated: 2022/07/12 13:05:48 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/07/27 14:11:02 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include <string.h>
-#include <stdio.h>
 
 unsigned int	ft_strlcpy(char *dest, char *src, unsigned int size)
 {

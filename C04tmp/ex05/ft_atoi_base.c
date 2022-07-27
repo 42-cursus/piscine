@@ -90,6 +90,6 @@ int	ft_atoi_base(char *str, char *base)
 
 int	main()
 {
-	printf("Result: %d", ft_atoi_base("-10000000000000000000000000000000", "01"));
+	printf("Result: %d", ft_atoi_base("  -+---   2147483647", "0123456789"));
 	return (0);
 }
