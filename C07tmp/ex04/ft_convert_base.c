@@ -10,165 +10,110 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-/*
-	convert nbr
-		from base_from to base_to
-	not modifiable
-		nbr, base_from base_to
-	nbr
-		represented in int
-		/!\ + ou -
-		/!\ whitespace
-	base incorrecte
-		fn return null
-	prefix with ONE MINUS
-		no whitespace
-		no PLUS
-	return converted nbr
+int	ft_char_is_from(char c, char *str);
 
-	DONT FORGET TO FREE
- */
-
-/*
-checkbase
-atoi
-malloc
-itoa (convert to base)
- */
-#include <stdlib.h>
-
-int	ft_strlen(char *str)
-{
-	int i;
-
-	i = 0;
-	while (str[i])
-		i++;
-	return (i);
-}
-
-int	check_base(char *base)
+int	verif_base(char *base)
 {
 	int	i;
 	int	j;
 
 	i = 0;
-	if (ft_strlen(base) <= 1)
-		return (1);
 	while (base[i])
 	{
-		if (base[i] == '+' || base[i] == '-')
-			return (1);
-		if (!(32 <= base[i] && base[i] <= 126))
-			return (1);
+		j = i + 1;
+		while (base[j])
+		{
+			if (base[i] == base[j])
+				return (0);
+			j++;
+		}
+		if (ft_char_is_from(base[i], "+- \t\v\n\r\f"))
+			return (0);
+		i++;
+	}
+	if (i < 2)
+		return (0);
+	return (1);
+}
+
+char	*ft_evac_char_from_base(char *str, char *base)
+{
+	int	i;
+	int	j;
+	int	isbase;
+
+	i = 0;
+	j = 0;
+	isbase = 1;
+	while (str[i] && isbase)
+	{
+		isbase = 0;
 		j = 0;
 		while (base[j])
 		{
-			if (base[i] == base[j] && i != j)
-				return (1);
+			if (str[i] == base[j] && isbase == 0)
+			{
+				isbase = 1;
+				i++;
+			}
 			j++;
 		}
-		i++;
 	}
-	return (i);
+	return (str + i);
 }
 
-int	ft_atoi_base(char *str, char *base, int sign)
+char	*ft_evac_signs(char *str, int *res)
 {
 	int	i;
-	int	j;
-	int	result;
 
 	i = 0;
-	result = 0;
-	if (atoi_check_base(base) > 1)
-	{
-		while (str[i])
-		{
-			j = 0;
-			while (base[j] && base[j] != str[i])
-				j++;
-			if (!base[j])
-				return (result * sign);
-			result = result * atoi_check_base(base) + j;
-			i++;
-		}
-	}
-	return (result);
-}
-
-int	check_nb(char *str, char *base)
-{
-	int	i;
-	int	sign;
-
-	i = 0;
-	sign = 1;
-	while (str[i] == ' ' || (str[i] >= 9 && str[i] <= 13))
-		i++;
 	while (str[i] == '-' || str[i] == '+')
 	{
 		if (str[i] == '-')
-			sign *= -1;
+			*res = *res * -1;
 		i++;
 	}
-	ft_atoi_base(str, base, sign);
-	return (0);
+	return (str + i);
 }
 
-char	*cut_deboutleszouzous(char *dest)
+int	ft_translate(char *str, char *base, int *res, int szbase)
 {
-	char *dest_pasencorebon;
-	int
-	dest_pasencorebon = malloc(sizeof(char) * ft_strlen(dest));
-	while (dest[i])
-		dest_pasencorebon = dest[i];
-}
+	int	i;
+	int	j;
+	int	mem;
 
-char	ft_itoa_base(int nb, char *base_to)
-{
-	char	dest[33];
-	long	nbr;
-	int		i;
-	int		index;
-
-	i = 32; // taille - 1 pour le '\0'
-	dest[i--] = '\0'; // on definit la fin du string
-	if (check_base(base_to) <= 1)
-		return (NULL);
-	nbr = nb;
-	if (nbr < 0)
-		nbr *= -1;
-	if (!nbr)
-		dest[i--] = nbr;
-	while (nbr)
+	i = 0;
+	j = 0;
+	mem = 0;
+	while (str[i])
 	{
-		index = nbr % ft_strlen(base_to);
-		dest[i--] = base_to[index];
-		nbr /= ft_strlen(base_to); // garde le reste (le kotian) et remet
+		j = 0;
+		while (str[i] != base[j] && base[j])
+			j++;
+		if (j == szbase)
+			return (mem * *res);
+		mem = mem * szbase + j;
+		i++;
 	}
-	if (nb < 0)
-		dest[i--] = '-';
-	i++;
-	return (&dest[i]);
+	*res = *res * mem;
+	return (*res);
 }
 
-char	*ft_convert_base(char *nbr, char *base_from, char *base_to)
+int	ft_atoi_base(char *str, char *base)
 {
-	int		nbr_dec;
+	int	*ptres;
+	int	rslt;
+	int	szbase;
 
-	if (check_base(base_from) > 1 || check_base(base_to) > 1)
-		return (NULL);
-
-
-}
-
-int main(void)
-{
-	char *nbr = "  	 ++-+-+---+-9";
-	char *base_from = "01";
-	char *base_to = "0123456789abcdef";
-
-	char *result = ft_convert_base(nbr, base_from, base_to);
-	return (0);
+	szbase = 0;
+	while (base[szbase])
+		szbase++;
+	if (!(verif_base(base)))
+		return (0);
+	rslt = 1;
+	ptres = &rslt;
+	str = ft_evac_char_from_base(str, "\t\n\v\f\r ");
+	str = ft_evac_signs(str, ptres);
+	*ptres = ft_translate(str, base, ptres, szbase);
+	return (*ptres);
 }
