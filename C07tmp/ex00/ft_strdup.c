@@ -26,7 +26,7 @@ char *ft_strdup(char *src)
 	while (src[src_size])
 		src_size++;
 	printf("src size: %d\n", src_size);
-	dest = malloc(src_size + 1);
+	dest = malloc(sizeof(char) * src_size + 1);
 	if (dest != NULL)
 	{
 		while (src[i])
@@ -34,6 +34,7 @@ char *ft_strdup(char *src)
 			dest[i] = src[i];
 			i++;
 		}
+	dest[i] = '\0';
 	}
 	return (dest);
 }

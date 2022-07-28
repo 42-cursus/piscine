@@ -36,7 +36,7 @@ int	*ft_range(int min, int max)
 int main(void)
 {
 	int min = 10;
-	int max = -10;
+	int max = 47;
 	int *tab = ft_range(min, max);
 	return 0;
 }

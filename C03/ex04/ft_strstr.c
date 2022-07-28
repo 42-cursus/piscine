@@ -16,6 +16,8 @@ char	*ft_strstr(char *str, char *to_find)
 	int	j;
 
 	i = 0;
+	if (to_find[i] == '\0')
+		return (str);
 	while (str[i])
 	{
 		j = 0;
@@ -26,7 +28,7 @@ char	*ft_strstr(char *str, char *to_find)
 			j++;
 			i++;
 		}
-		i++;
+		i = i - j + 1;
 	}
 	return (0);
 }

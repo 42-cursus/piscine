@@ -133,7 +133,7 @@ char	ft_itoa_base(int nb, char *base_to)
 	int		index;
 
 	i = 32; // taille - 1 pour le '\0'
-	dest[i--] = '\0' // on definit la fin du string
+	dest[i--] = '\0'; // on definit la fin du string
 	if (check_base(base_to) <= 1)
 		return (NULL);
 	nbr = nb;

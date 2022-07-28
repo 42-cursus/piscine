@@ -12,7 +12,6 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-#include <unistd.h>
 
 int	ft_size(int size, char **strs)
 {
@@ -58,16 +57,10 @@ char	*ft_cat(int size, char **strs, char *sep, char *dst)
 	{
 		j = 0;
 		while (strs[i][j])
-		{
 			dst[k++] = strs[i][j++];
-			printf("k = %d  ", k);
-		}
 		j = 0;
 		while (sep[j] && i < size - 1)
-		{
 			dst[k++] = sep[j++];
-			printf("k2 = %d  ", k);
-		}
 		i++;
 	}
 	dst[k] = '\0';
@@ -78,7 +71,6 @@ char	*ft_strjoin(int size, char **strs, char *sep)
 {
 	char*	dest;
 
-	printf("strs size: %d\nsep size: %d\n\n", ft_size(size, strs), len(sep));
 	dest = malloc(sizeof(char) * (ft_size(size, strs) + len(sep) * (size - 1)));
 	if (size == 0)
 	{
@@ -95,13 +87,13 @@ char	*ft_strjoin(int size, char **strs, char *sep)
 
 int	main(void)
 {
-	int size = 4;
+	int size = 1;
 	char	*tab[4];
-	tab[0] = "bop";
-	tab[1] = "bwz";
-	tab[2] = "P";
-	tab[3] = "pog";
-	char *sep = " I ";
+	tab[0] = "Je suis";
+	tab[1] = "une";
+	tab[2] = "petite";
+	tab[3] = "patate en bois";
+	char *sep = ",";
 	printf("\nOutput: '%s'\n", ft_strjoin(size, tab, sep));
 	//printf("size of strs is %d\n", ft_size(size, tab));
 	//printf("size of sep is %d\n", len(&sep));
