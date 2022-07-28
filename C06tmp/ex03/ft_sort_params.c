@@ -37,10 +37,10 @@ int	ft_strcmp(char *s1, char *s2)
 	return (s1[i] - s2[i]);
 }
 
-int main(int argc, char *argv[])
+int	main(int argc, char *argv[])
 {
-	int i;
-	char *temp;
+	int		i;
+	char	*temp;
 
 	i = 1;
 	while (i < argc - 1)
@@ -53,16 +53,10 @@ int main(int argc, char *argv[])
 			if (i > 1)
 				i--;
 			else
-			{
-				write(1, "borgir\n", 7);
 				i++;
-			}
 		}
 		else
-		{
-			write(1, "birgur\n", 7);
 			i++;
-		}
 	}
 	i = 1;
 	while (i < argc)

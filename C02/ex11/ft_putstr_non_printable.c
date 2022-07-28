@@ -19,10 +19,10 @@ void	ft_putchar(char c)
 
 void	ft_putstr_non_printable(char *str)
 {
-	int		i;
-	int		j;
-	int		k;
-	char	*str_hex;
+	int				i;
+	int				j;
+	int				k;
+	char			*str_hex;
 	unsigned char	c;
 
 	i = 0;
@@ -42,11 +42,4 @@ void	ft_putstr_non_printable(char *str)
 			ft_putchar(str[i]);
 		i++;
 	}
-}
-
-int	main()
-{
-	char	test[] = "😁";
-	ft_putstr_non_printable(test);
-	return (0);
 }

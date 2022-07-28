@@ -23,10 +23,11 @@ int	ft_strlen(char *str)
 	return (i);
 }
 
-int main(int argc, char *argv[])
+int	main(int argc, char *argv[])
 {
-	int i = 1;
-	printf("argc = %d", argc);
+	int	i;
+
+	i = 1;
 	while (--argc != 0)
 	{
 		write(1, argv[i], ft_strlen(argv[i]));

@@ -22,7 +22,7 @@ int	ft_strlen(char *str)
 	return (i);
 }
 
-int main(int argc, char *argv[])
+int	main(int argc, char *argv[])
 {
 	while (--argc != 0)
 	{

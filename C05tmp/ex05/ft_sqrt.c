@@ -10,8 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-
 int	ft_sqrt(int nb)
 {
 	int	i;
@@ -19,18 +17,11 @@ int	ft_sqrt(int nb)
 	i = 0;
 	if (nb <= 0)
 		return (0);
-	while (i < nb)
+	while (i < 46341)
 	{
 		if (i * i == nb)
 			return (i);
 		i++;
 	}
-	return (0);
-}
-
-int main(void)
-{
-	int sqrt = 16;
-	printf("Sqrt of %d is: %d", sqrt, ft_sqrt(sqrt));
 	return (0);
 }

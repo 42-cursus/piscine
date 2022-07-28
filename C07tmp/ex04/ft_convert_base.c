@@ -47,23 +47,23 @@ int	ft_strlen(char *str)
 	return (i);
 }
 
-int	atoi_check_base(char *base)
+int	check_base(char *base)
 {
 	int	i;
 	int	j;
 
 	i = 0;
-	if (base[0] == '\0' || base[1] == '\0')
+	if (ft_strlen(base) <= 1)
 		return (1);
 	while (base[i])
 	{
 		if (base[i] == '+' || base[i] == '-')
 			return (1);
-		if (!(33 <= base[i] && base[i] <= 126))
+		if (!(32 <= base[i] && base[i] <= 126))
 			return (1);
+		j = 0;
 		while (base[j])
 		{
-			j = 0;
 			if (base[i] == base[j] && i != j)
 				return (1);
 			j++;
@@ -116,62 +116,51 @@ int	check_nb(char *str, char *base)
 	return (0);
 }
 
-int	itoa_check_base(char *base)
+char	*cut_deboutleszouzous(char *dest)
 {
-	int	i;
-	int	j;
-
-	i = 0;
-	if (ft_strlen(base) <= 1)
-		return (1);
-	while (base[i])
-	{
-		if (base[i] == '+' || base[i] == '-')
-			return (1);
-		if (!(32 <= base[i] && base[i] <= 126))
-			return (1);
-		j = 0;
-		while (base[j])
-		{
-			if (base[i] == base[j] && i != j)
-				return (1);
-			j++;
-		}
-		i++;
-	}
-	return (i);
+	char *dest_pasencorebon;
+	int
+	dest_pasencorebon = malloc(sizeof(char) * ft_strlen(dest));
+	while (dest[i])
+		dest_pasencorebon = dest[i];
 }
 
 char	ft_itoa_base(int nb, char *base_to)
 {
-	int		nbr;
-	char	*dest;
+	char	dest[33];
+	long	nbr;
+	int		i;
+	int		index;
 
-	dest = (char *)(sizeof(char) * size);
-	if (dest == NULL)
-		return (NULL)
-
-	while (i >= 0 && dest[i - 1] != '-')
+	i = 32; // taille - 1 pour le '\0'
+	dest[i--] = '\0' // on definit la fin du string
+	if (check_base(base_to) <= 1)
+		return (NULL);
+	nbr = nb;
+	if (nbr < 0)
+		nbr *= -1;
+	if (!nbr)
+		dest[i--] = nbr;
+	while (nbr)
 	{
-		dest[i - 1] = base[nbr % ft_strlen(base)];
-		nbr /= ft_strlen(base);
-		i--;
+		index = nbr % ft_strlen(base_to);
+		dest[i--] = base_to[index];
+		nbr /= ft_strlen(base_to); // garde le reste (le kotian) et remet
 	}
+	if (nb < 0)
+		dest[i--] = '-';
+	i++;
+	return (&dest[i]);
 }
 
 char	*ft_convert_base(char *nbr, char *base_from, char *base_to)
 {
 	int		nbr_dec;
-	char	*converted;
 
-	converted = malloc(sizeof(char) * ft_strlen(nbr));
-	if (converted == NULL)
-		return (0);
-	if (atoi_check_base(base_from) > 1)
-		nbr_dec = check_nb(nbr, base_from);
-	if (itoa_check_base > 1)
-		converted = ft_itoa_base(nbr_dec, base_to);
-	return (NULL);
+	if (check_base(base_from) > 1 || check_base(base_to) > 1)
+		return (NULL);
+
+
 }
 
 int main(void)

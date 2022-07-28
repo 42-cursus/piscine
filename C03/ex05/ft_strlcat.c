@@ -23,7 +23,6 @@ unsigned	int	ft_strlcat(char *dest, char *src, unsigned int size)
 	while (src[src_size])
 		src_size++;
 	i = 0;
-	printf("dest_size = %d\n\n", dest_size);
 	if (size < dest_size)
 		return (src_size + size);
 	while (dest_size + i < size - 1 && i < src_size)
