@@ -14,27 +14,22 @@
 
 #include <stdio.h>
 
-int ft_ultimate_range(int **range, int min, int max)
+int	ft_ultimate_range(int **range, int min, int max)
 {
-	int *tab;
-	int i;
+	unsigned int	size;
+	long int		i;
 
+	i = -1;
+	(*range) = NULL;
 	if (min >= max)
-	{
-		range = NULL;
 		return (0);
-	}
-	tab = malloc(sizeof(int) * (max - min));
-	if (tab == NULL)
-	i = 0;
-	while (min < max)
-	{
-		tab[i] = min;
-		min++;
-		i++;
-	}
-	range = &tab;
-	return (i);
+	size = max - min;
+	(*range) = malloc (sizeof(int) * size);
+	if ((*range) == 0)
+		return (-1);
+	while (++i < size)
+		(*range)[i] = min + i;
+	return (size);
 }
 
 int main(void)

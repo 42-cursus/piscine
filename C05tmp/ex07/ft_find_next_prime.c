@@ -10,27 +10,18 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-
-int ft_find_next_prime(int nb)
+int	ft_find_next_prime(int nb)
 {
-	int i;
+	int	i;
 
 	i = 2;
 	if (nb <= 1)
 		return (2);
-	while (i < nb)
+	while (i < 46341)
 	{
 		if (nb % i == 0)
 			nb++;
 		i++;
 	}
 	return (nb);
-}
-
-int main(int argc, char const *argv[])
-{
-	int prime = -4;
-	printf("Closest prime to %d is: %d", prime, ft_find_next_prime(prime));
-	return (0);
 }

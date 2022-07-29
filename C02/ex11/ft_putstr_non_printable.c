@@ -20,10 +20,11 @@ void	ft_putchar(char c)
 
 void	ft_putstr_non_printable(char *str)
 {
-	int		i;
-	int		j;
-	int		k;
-	char	*str_hex;
+	int				i;
+	int				j;
+	int				k;
+	char			*str_hex;
+	unsigned char	c;
 
 	i = 0;
 	str_hex = "0123456789abcdef";
@@ -31,8 +32,9 @@ void	ft_putstr_non_printable(char *str)
 	{
 		if (str[i] < 32 || 126 < str[i])
 		{
-			j = str[i] / 16;
-			k = str[i] % 16;
+			c = str[i];
+			j = c / 16;
+			k = c % 16;
 			ft_putchar('\\');
 			ft_putchar(str_hex[j]);
 			ft_putchar(str_hex[k]);

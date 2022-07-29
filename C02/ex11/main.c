@@ -1,7 +1,8 @@
+
+
 int	main()
 {
-	char	test[] = "Coucou\ntu vas bien ?";
-
+	char	test[] = "😁";
 	ft_putstr_non_printable(test);
 	return (0);
 }

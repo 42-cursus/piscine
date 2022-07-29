@@ -10,9 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-
-int ft_iterative_factorial(int nb)
+int	ft_iterative_factorial(int nb)
 {
 	int	result;
 
@@ -28,11 +26,4 @@ int ft_iterative_factorial(int nb)
 		}
 	}
 	return (result);
-}
-
-int main(int argc, char const *argv[])
-{
-	int nb = -10;
-	printf("Factorial of %d is %d", nb, ft_iterative_factorial(nb));
-	return 0;
 }

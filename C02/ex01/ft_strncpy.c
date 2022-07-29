@@ -10,9 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <string.h>
-#include <stdio.h>
-
 char	*ft_strncpy(char *dest, char *src, unsigned int n)
 {
 	unsigned int	i;
@@ -29,15 +26,4 @@ char	*ft_strncpy(char *dest, char *src, unsigned int n)
 		i++;
 	}
 	return (dest);
-}
-
-int main(int argc, char const *argv[])
-{
-	char dest[10] = "zz";
-	char dest_rl[10] = "zz";
-	char *src = "";
-	unsigned int n = 0;
-	printf("Mine: %s\n", ft_strncpy(dest, src, n));
-	printf("Real: %s\n", strncpy(dest_rl, src, n));
-	return (0);
 }
