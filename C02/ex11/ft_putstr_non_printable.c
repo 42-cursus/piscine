@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include <unistd.h>
+#include <string.h>
 
 void	ft_putchar(char c)
 {
@@ -42,4 +43,11 @@ void	ft_putstr_non_printable(char *str)
 			ft_putchar(str[i]);
 		i++;
 	}
+}
+
+int		main(int argc, char const *argv[])
+{
+	char *str = "Hello World\r!";
+	ft_putstr_non_printable(str);
+	return (0);
 }
