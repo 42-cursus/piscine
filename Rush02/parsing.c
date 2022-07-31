@@ -6,17 +6,27 @@
 /*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/07/24 14:05:29 by vgonnot           #+#    #+#             */
-/*   Updated: 2022/07/24 16:54:49 by croy             ###   ########lyon.fr   */
+/*   Updated: 2022/07/25 09:47:22 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <fcntl.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include "library.h"
+#include <unistd.h>
+void	ft_putstr(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		write(1, &str[i], 1);
+		i++;
+	}
+}
 
 int	size_buffer(int *number_line, char *dict_name)
 {
@@ -33,14 +43,6 @@ int	size_buffer(int *number_line, char *dict_name)
 		ft_putstr("Dict Error\n");
 		return (-1);
 	}
-	int i;
-
-	i = 0;
-	while (str[i])
-	{
-		write(1, &str[i], 1);
-		i++;
-	}
 	while (ret)
 	{
 		ret = read(file, buffer, 1);
@@ -56,14 +58,14 @@ int	size_buffer(int *number_line, char *dict_name)
 	return (i);
 }
 
-char	*parse_dict(int size)
+char	*parse_dict(int size, char *dict_name)
 {
 	int		file;
 	int		ret;
 	char	*buffer;
 
 	buffer = malloc(sizeof(char) * size + 1);
-	file = open("numbers.dict", O_RDONLY);
+	file = open(dict_name, O_RDONLY);
 	if (file == -1)
 	{
 		ft_putstr("Dict Error\n");
@@ -75,7 +77,6 @@ char	*parse_dict(int size)
 		ft_putstr("Dict Error\n");
 		return (0);
 	}
-	buffer[size] = '\0';
 	return (buffer);
 }
 
@@ -89,8 +90,8 @@ char	**ft_parsing(char *dict_name)
 
 	i = 0;
 	number_line = 0;
-	size = size_buffer(&number_line);
-	dict = parse_dict(size);
+	size = size_buffer(&number_line, dict_name);
+	dict = parse_dict(size, dict_name);
 	tab_dict = ft_split(dict, " :\n");
 	return (tab_dict);
 }

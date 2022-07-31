@@ -3,12 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   check_error.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
+/*   By: vgonnot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2022/07/24 14:24:39 by croy              #+#    #+#             */
-/*   Updated: 2022/07/24 16:09:16 by croy             ###   ########lyon.fr   */
+/*   Created: 2022/07/24 18:57:40 by vgonnot           #+#    #+#             */
+/*   Updated: 2022/07/24 18:57:43 by vgonnot          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
+
+
 
 #include "library.h"
 #include <unistd.h>

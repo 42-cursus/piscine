@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vgonnot <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: croy <croy@noreply42.invalid>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2022/07/24 09:14:26 by vgonnot           #+#    #+#             */
-/*   Updated: 2022/07/24 13:49:11 by vgonnot          ###   ########lyon.fr   */
+/*   Updated: 2022/07/24 17:14:41 by croy             ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ void	concatenation(char *str, char *charset, char **all_words, int *tab)
 	i = 0;
 	k = check_word(str, tab, all_words);
 	j = 0;
-	while (i < count(tab, str, charset) && str[k]) 
+	while (i < count(tab, str, charset) && str[k])
 	{
 		while (tab[(int)str[k]] != 1 && str[k])
 			all_words[i][j++] = str[k++];
